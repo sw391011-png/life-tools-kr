@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - regions.zip
+      - directory-v2.zip
       - .github/workflows/pages.yml
 permissions:
   contents: read
@@ -22,12 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Verify and extract the nationwide guide
+      - name: Verify and extract the directory
         run: |
           mkdir _site
-          unzip -q regions.zip -d _site
+          unzip -q directory-v2.zip -d _site
           test -s _site/index.html
-          test -s _site/waste/index.html
+          test -s _site/assets/directory-v2.css
+          test -s _site/assets/region-list.js
           test -s _site/assets/fonts/SUIT-Variable.woff2
           test "$(find _site/regions -name "*.html" | wc -l)" -eq 16
           test ! -e _site/pay
