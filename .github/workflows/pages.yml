@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - discard.zip
+      - regions.zip
       - .github/workflows/pages.yml
 permissions:
   contents: read
@@ -22,12 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract waste-only site
+      - name: Verify and extract the nationwide guide
         run: |
           mkdir _site
-          unzip -q discard.zip -d _site
+          unzip -q regions.zip -d _site
           test -s _site/index.html
           test -s _site/waste/index.html
+          test -s _site/assets/fonts/SUIT-Variable.woff2
+          test "$(find _site/regions -name "*.html" | wc -l)" -eq 16
           test ! -e _site/pay
           test ! -e _site/filecheck
       - uses: actions/upload-pages-artifact@v4
