@@ -1,10 +1,11 @@
-name: Publish life-tools
+name: Publish waste guide
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - site.zip
+      - discard.zip
+      - .github/workflows/pages.yml
 permissions:
   contents: read
   pages: write
@@ -21,14 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract verified static site
+      - name: Extract waste-only site
         run: |
           mkdir _site
-          unzip -q site.zip -d _site
+          unzip -q discard.zip -d _site
           test -s _site/index.html
           test -s _site/waste/index.html
-          test -s _site/pay/index.html
-          test -s _site/filecheck/index.html
+          test ! -e _site/pay
+          test ! -e _site/filecheck
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
