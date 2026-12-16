@@ -6,6 +6,7 @@ on:
     paths:
       - directory-v2.zip
       - .github/workflows/pages.yml
+      - tools/seo_finalize.py
 permissions:
   contents: read
   pages: write
@@ -33,6 +34,8 @@ jobs:
           test "$(find _site/regions -name "*.html" | wc -l)" -eq 16
           test ! -e _site/pay
           test ! -e _site/filecheck
+      - name: canonical·sitemap.xml 추가
+        run: python3 tools/seo_finalize.py _site https://sw391011-png.github.io/life-tools-kr/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
