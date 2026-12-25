@@ -7,6 +7,7 @@ on:
       - directory-v2.zip
       - .github/workflows/pages.yml
       - tools/seo_finalize.py
+      - overrides/ulsan.html
 permissions:
   contents: read
   pages: write
@@ -27,6 +28,12 @@ jobs:
         run: |
           mkdir _site
           unzip -q directory-v2.zip -d _site
+          cp overrides/ulsan.html _site/regions/ulsan.html
+          # Refresh the offline cache when this page changes outside the ZIP.
+          revision=$(sha256sum _site/regions/ulsan.html | cut -c1-12)
+          grep -Eq '^const cacheName = prefix \+ "[a-f0-9]+";$' _site/sw.js
+          sed -E -i "s/^(const cacheName = prefix \+ \"[a-f0-9]+)(\";)$/\1-$revision\2/" _site/sw.js
+          grep -Eq "^const cacheName = prefix \+ \"[a-f0-9]+-$revision\";$" _site/sw.js
           test -s _site/index.html
           test -s _site/assets/directory-v2.css
           test -s _site/assets/region-list.js
